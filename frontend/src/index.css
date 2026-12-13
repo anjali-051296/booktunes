@@ -1,1 +1,17 @@
 @import "tailwindcss";
+
+:root{
+    color:#f5f0e8;
+    background-color: #0d0d12;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+    min-width: 320px;
+  min-height: 100vh;
+  background-color: #0d0d12;
+}
