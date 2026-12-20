@@ -1,7 +1,7 @@
 
 import heroIllustration from "../assets/hero-illustration.png";
 import { TrendingUp } from "lucide-react";
-import SearchBar from "./Searchbar";
+import SearchBar from "./SearchBar";
 
 function Hero() {
   return (
