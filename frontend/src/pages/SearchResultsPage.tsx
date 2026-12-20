@@ -2,6 +2,7 @@ import { useSearchParams } from "react-router-dom"
 import { searchBooks } from "../services/bookService";
 import {useState, useEffect} from 'react';
 import type { GoogleBook } from "../types/book";
+import SearchBar from "../components/SearchBar";
 function SearchResultsPage(){
     const [searchParams] = useSearchParams();
     const searchTerm = searchParams.get('q');
@@ -50,6 +51,7 @@ function SearchResultsPage(){
         <div>
             <h1>Search Results Page</h1>
             <p>Searching for {searchTerm}</p>
+            <SearchBar initialValue={searchTerm ?? ""} />
         </div>
     )
 }

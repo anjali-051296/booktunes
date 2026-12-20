@@ -3,9 +3,13 @@ import { Search } from "lucide-react";
 import {useState} from 'react';
 import { useNavigate } from "react-router-dom";
 
-function SearchBar() {
+interface SearchBarProps {
+  initialValue?: string;
+}
 
-  const [searchTerm , setSearchTerm] = useState("");
+function SearchBar({ initialValue = "" }: SearchBarProps) {
+
+  const [searchTerm , setSearchTerm] = useState(initialValue);
   const navigate = useNavigate();
 
   const handleSearch = () =>{
