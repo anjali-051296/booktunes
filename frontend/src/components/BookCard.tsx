@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { BookOpen, Star } from "lucide-react";
 import type { GoogleBook } from "../types/book";
+import { Link } from "react-router-dom";
 
 interface BookCardProps {
   book: GoogleBook;
@@ -8,10 +9,22 @@ interface BookCardProps {
 }
 
 function BookCard({ book, variant }: BookCardProps) {
-  const { volumeInfo } = book;
+
+    
+
+
+
+    
+    const {id, volumeInfo} = book
+    const bookDetailsPath = `/book/${encodeURIComponent(id)}`;
+
+    
+    
+  
 
   const [imageError, setImageError] = useState(false);
 
+ 
   const imageUrl =
     volumeInfo.imageLinks?.thumbnail ||
     volumeInfo.imageLinks?.smallThumbnail;
@@ -42,12 +55,23 @@ function BookCard({ book, variant }: BookCardProps) {
 
   if (variant === "mobile") {
     return (
-      <div className="flex gap-4 rounded-xl border border-[#40394F] bg-[#171522] p-4">
-        {bookCover}
+      <div className="flex gap-4 rounded-xl border border-[#40394F] bg-[#171522] p-4" >
+        
+            <Link to={bookDetailsPath}>
+                {bookCover}
+            </Link>
+            
+
+        
+       
 
         <div className="min-w-0 flex-1">
           <h3 className="text-sm font-semibold leading-5 text-[#F5F0E8]">
-            {volumeInfo.title}
+            <Link to={bookDetailsPath}
+            className="hover:text-[#E87532] focus-visible:outline-2 focus-visible:outline-[#E87532]">
+                {volumeInfo.title}
+            </Link>
+            
           </h3>
 
           <p className="mt-1 text-xs text-[#D0C9D9]">
@@ -73,11 +97,17 @@ function BookCard({ book, variant }: BookCardProps) {
   return (
     <tr className="border-t border-[#40394F] transition-colors duration-200 hover:bg-[#211D30]">
       <td className="px-6 py-3 align-middle">
-        {bookCover}
+        <Link to={bookDetailsPath}>
+                {bookCover}
+            </Link>
+        
       </td>
 
       <td className="px-6 py-3 text-sm font-medium text-[#F5F0E8]">
-        {volumeInfo.title}
+        <Link to={bookDetailsPath}
+        className="hover:text-[#E87532] focus-visible:outline-2 focus-visible:outline-[#E87532]">
+                {volumeInfo.title}
+            </Link>
       </td>
 
       <td className="px-6 py-3 text-sm text-[#D0C9D9]">
